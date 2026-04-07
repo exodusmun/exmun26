@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXMUN 2026 — Delegate Invite</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:wght@300;400;600&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #eef1f7;
+    --dark: #0a0c12;
+    --charcoal: #111520;
+    --ember: #c0392b;
+    --gold: #d63031;
+    --ice: #2563b0;
+    --muted: #6b7490;
+    --border: rgba(214,48,49,0.35);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .icon-svg {
+    display: inline-block;
+    vertical-align: middle;
+    flex-shrink: 0;
+  }
+  .info-icon { display: block; margin-bottom: 1rem; }
+  .info-icon .icon-svg { width: 28px; height: 28px; }
+  .btn-icon .icon-svg { width: 16px; height: 16px; }
+  .sticky-btn .icon-svg { width: 14px; height: 14px; }
+
+  a, button { -webkit-tap-highlight-color: transparent; min-height: 44px; }
+
+  .hero {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    background: linear-gradient(160deg, #080b14 0%, #0f1020 50%, #150a0a 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 40%, rgba(214,48,49,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 60% at 20% 70%, rgba(37,99,176,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-top {
+    padding: 2.5rem 3.5rem 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    border-bottom: 1px solid var(--border);
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero-hosted {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .hero-hosted span {
+    display: block;
+    color: rgba(245,240,232,0.55);
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    font-size: 0.68rem;
+  }
+
+  .hero-year {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: rgba(245,240,232,0.4);
+  }
+
+  .hero-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    padding: 3rem 2rem;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-exmun {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(9rem, 20vw, 16rem);
+    font-weight: 900;
+    line-height: 0.85;
+    text-align: center;
+    background: linear-gradient(170deg, #eef1f7 30%, #d63031 65%, #2563b0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: rgba(245,240,232,0.65);
+    margin-top: 1.8rem;
+    letter-spacing: 0.05em;
+    text-align: center;
+    max-width: 520px;
+  }
+
+  .hero-date-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 2.5rem;
+    padding: 0.7rem 2rem;
+    border: 1px solid var(--border);
+    background: rgba(214,48,49,0.08);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .hero-date-pill::before, .hero-date-pill::after { content: '◆'; font-size: 0.5em; opacity: 0.6; }
+
+  .hero-bottom {
+    padding: 1.2rem 3.5rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    position: relative;
+    z-index: 2;
+    border-top: 1px solid var(--border);
+    animation: fadeUp 1s 0.4s ease both;
+  }
+
+  .hero-delegate-label {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-weight: 400;
+    font-style: italic;
+    color: rgba(245,240,232,0.9);
+  }
+
+  .hero-prepared {
+    text-align: right;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    color: rgba(245,240,232,0.3);
+    text-transform: uppercase;
+  }
+
+  section { padding: 6rem 3.5rem; position: relative; }
+
+  .section-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); max-width: 200px; }
+
+  .welcome {
+    background: var(--cream);
+    color: var(--dark);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .welcome .section-label { color: var(--ember); }
+  .welcome .section-label::after { background: rgba(192,57,43,0.2); }
+
+  .welcome-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--charcoal);
+    margin-bottom: 1.5rem;
+  }
+
+  .welcome-body { font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.85; color: #2a303d; font-weight: 300; }
+  .welcome-body p + p { margin-top: 1.2rem; }
+
+  .welcome-right { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .stat-block { border-left: 3px solid var(--ember); padding-left: 1.5rem; }
+  .stat-block .num { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 900; color: var(--charcoal); line-height: 1; }
+  .stat-block .label { font-family: 'Rajdhani', sans-serif; font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-top: 0.3rem; }
+
+  .committees { background: #080c14; overflow: hidden; }
+
+  .committees-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5px;
+    margin-top: 3rem;
+  }
+
+  .committee-card {
+    background: #0c1018;
+    padding: 2.2rem 2rem;
+    position: relative;
+    transition: background 0.3s;
+    border: 1.5px solid rgba(37,99,176,0.1);
+  }
+  .committee-card:hover { background: #101622; }
+
+  .committee-card::before {
+    content: attr(data-num);
+    position: absolute;
+    top: 1.5rem; right: 1.8rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: rgba(37,99,176,0.08);
+    line-height: 1;
+  }
+
+  .committee-type { font-family: 'Rajdhani', sans-serif; font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--ice); margin-bottom: 0.8rem; }
+  .committee-type.flagship { color: var(--ember); }
+
+  .committee-name { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--cream); margin-bottom: 0.4rem; line-height: 1.15; }
+  .committee-abbr { font-family: 'Rajdhani', sans-serif; font-size: 0.75rem; letter-spacing: 0.2em; color: rgba(245,240,232,0.35); text-transform: uppercase; margin-bottom: 1.2rem; }
+
+  .committee-agenda { font-size: 0.95rem; color: rgba(238,241,247,0.7); line-height: 1.6; font-style: italic; padding-top: 1rem; border-top: 1px solid rgba(37,99,176,0.15); }
+  .committee-agenda strong { font-style: normal; font-family: 'Rajdhani', sans-serif; font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 0.4rem; }
+
+  .freeze-badge { display: inline-block; margin-top: 0.8rem; padding: 0.25rem 0.7rem; background: rgba(37,99,176,0.12); border: 1px solid rgba(37,99,176,0.35); font-family: 'Rajdhani', sans-serif; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ice); }
+
+  .info { background: var(--charcoal); }
+
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3rem; margin-top: 3rem; }
+
+  .info-block { padding: 2rem; border: 1px solid rgba(37,99,176,0.2); background: rgba(0,0,0,0.2); position: relative; }
+  .info-block::before { content: ''; position: absolute; top: 0; left: 0; width: 40px; height: 3px; background: var(--ice); }
+
+  .info-icon { font-size: 1.8rem; margin-bottom: 1rem; display: block; }
+  .info-block h3 { font-family: 'Rajdhani', sans-serif; font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+  .info-block .value { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--cream); line-height: 1.2; }
+  .info-block .sub { font-size: 0.9rem; color: rgba(245,240,232,0.5); margin-top: 0.3rem; font-style: italic; }
+
+  .notes-list { margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 2.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .note-item { display: flex; gap: 1rem; align-items: flex-start; font-size: 1rem; color: rgba(245,240,232,0.65); line-height: 1.6; }
+  .note-item::before { content: '—'; color: var(--gold); flex-shrink: 0; margin-top: 0.05rem; }
+
+  .awards { background: linear-gradient(135deg, #080c14 0%, #100814 100%); overflow: hidden; position: relative; }
+  .awards::before { content: 'AWARDS'; position: absolute; font-family: 'Playfair Display', serif; font-size: 18vw; font-weight: 900; color: rgba(37,99,176,0.04); right: -2vw; bottom: -2rem; line-height: 1; pointer-events: none; }
+
+  .awards-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .awards-intro { font-size: clamp(1rem, 1.5vw, 1.2rem); color: rgba(245,240,232,0.7); line-height: 1.85; font-weight: 300; margin-top: 1.5rem; }
+
+  .prize-callout { margin-top: 2rem; padding: 1.5rem 2rem; background: rgba(214,48,49,0.07); border-left: 3px solid var(--gold); }
+  .prize-callout .amount { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; color: var(--gold); }
+  .prize-callout .label { font-family: 'Rajdhani', sans-serif; font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(201,168,76,0.6); margin-top: 0.3rem; }
+
+  .points-table { margin-top: 1rem; }
+  .point-row { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid rgba(37,99,176,0.12); }
+  .point-row:first-child { border-top: 1px solid rgba(37,99,176,0.12); }
+  .point-row .award-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--cream); }
+  .point-row .pts { display: flex; align-items: baseline; gap: 0.4rem; }
+  .point-row .pts .n { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--gold); }
+  .point-row .pts .p { font-family: 'Rajdhani', sans-serif; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+
+  footer { background: #04060e; padding: 3rem 3.5rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .footer-left { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; background: linear-gradient(90deg, #d63031, #2563b0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .footer-middle { text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; color: rgba(245,240,232,0.35); font-size: 0.95rem; max-width: 300px; }
+  .footer-right { font-family: 'Rajdhani', sans-serif; font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(245,240,232,0.25); text-align: right; }
+
+  /* ── COUNTRY MATRIX ── */
+  .matrix-section { background: var(--dark); padding: 6rem 3.5rem; border-top: 1px solid rgba(37,99,176,0.15); }
+
+  .matrix-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .matrix-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 0.6rem;
+  }
+
+  .matrix-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: rgba(238,241,247,0.5);
+    font-style: italic;
+    max-width: 480px;
+    line-height: 1.75;
+  }
+
+  .btn-matrix {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 2rem;
+    background: transparent;
+    color: #7eb3f5;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid rgba(37,99,176,0.5);
+    transition: background 0.25s, border-color 0.25s, transform 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .btn-matrix:hover {
+    background: rgba(37,99,176,0.12);
+    border-color: #2563b0;
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 600px) {
+    .matrix-section { padding: 3rem 1.2rem; }
+    .matrix-inner { flex-direction: column; align-items: flex-start; }
+    .btn-matrix { width: 100%; justify-content: center; }
+  }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    background: linear-gradient(135deg, #0a0d18 0%, #140810 100%);
+    padding: 5rem 3.5rem;
+    text-align: center;
+    border-top: 1px solid rgba(214,48,49,0.2);
+    border-bottom: 1px solid rgba(37,99,176,0.2);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 50% 80% at 20% 50%, rgba(214,48,49,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 80% at 80% 50%, rgba(37,99,176,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 900;
+    color: var(--cream);
+    margin-bottom: 0.6rem;
+    position: relative;
+  }
+  .cta-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: rgba(238,241,247,0.5);
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+  .cta-buttons {
+    display: flex;
+    gap: 1.2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .btn-register {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 2.4rem;
+    background: var(--gold);
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid var(--gold);
+    transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+    box-shadow: 0 4px 20px rgba(214,48,49,0.35);
+  }
+  .btn-register:hover {
+    background: #b52626;
+    border-color: #b52626;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(214,48,49,0.45);
+  }
+  .btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 2.4rem;
+    background: transparent;
+    color: var(--ice);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid var(--ice);
+    transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+  }
+  .btn-whatsapp:hover {
+    background: rgba(37,99,176,0.15);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(37,99,176,0.3);
+  }
+  .btn-icon { font-size: 1.1em; }
+
+  /* ── STICKY FLOATING BAR ── */
+  .sticky-cta {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    display: flex;
+    gap: 0.75rem;
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    pointer-events: none;
+  }
+  .sticky-cta.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: all;
+  }
+  .sticky-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.6rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    white-space: nowrap;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .sticky-btn:hover { transform: translateY(-2px); }
+  .sticky-btn-register {
+    background: rgba(214,48,49,0.92);
+    color: #fff;
+    border: 1.5px solid rgba(214,48,49,0.6);
+    box-shadow: 0 4px 24px rgba(214,48,49,0.45), 0 2px 8px rgba(0,0,0,0.5);
+  }
+  .sticky-btn-register:hover {
+    box-shadow: 0 8px 32px rgba(214,48,49,0.6), 0 2px 8px rgba(0,0,0,0.5);
+  }
+  .sticky-btn-dm {
+    background: rgba(10,14,28,0.88);
+    color: #7eb3f5;
+    border: 1.5px solid rgba(37,99,176,0.55);
+    box-shadow: 0 4px 24px rgba(37,99,176,0.3), 0 2px 8px rgba(0,0,0,0.5);
+  }
+  .sticky-btn-dm:hover {
+    box-shadow: 0 8px 32px rgba(37,99,176,0.45), 0 2px 8px rgba(0,0,0,0.5);
+  }
+
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 900px) {
+    section { padding: 4rem 1.8rem; }
+    .hero-top, .hero-bottom { padding: 1.2rem 1.8rem; }
+    .welcome { grid-template-columns: 1fr; gap: 2.5rem; }
+    .welcome-right { flex-direction: row; flex-wrap: wrap; gap: 1.2rem; }
+    .stat-block { flex: 1 1 40%; }
+    .info-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .awards-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .notes-list { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1.2rem; text-align: center; padding: 2.5rem 1.8rem; }
+    .footer-middle { max-width: 100%; }
+    .cta-section { padding: 4rem 1.8rem; }
+  }
+
+  @media (max-width: 600px) {
+    /* Hero */
+    .hero-top { flex-direction: column; align-items: flex-start; gap: 0.4rem; padding: 1rem 1.2rem; }
+    .hero-center { padding: 2rem 1.2rem; }
+    .hero-bottom { flex-direction: column; align-items: flex-start; gap: 0.5rem; padding: 1rem 1.2rem 1.8rem; }
+    .hero-exmun { font-size: clamp(4.5rem, 22vw, 7rem); }
+    .hero-tagline { font-size: 1rem; margin-top: 1.2rem; }
+    .hero-date-pill { font-size: 0.75rem; padding: 0.55rem 1.2rem; margin-top: 1.5rem; }
+    .hero-prepared { text-align: left; }
+
+    /* Sections */
+    section { padding: 3rem 1.2rem; }
+
+    /* Welcome stats stacked */
+    .welcome-right { flex-direction: column; }
+    .stat-block { flex: 1 1 100%; }
+    .stat-block .num { font-size: 2.2rem; }
+
+    /* Committees */
+    .committees-grid { grid-template-columns: 1fr; gap: 1px; }
+    .committee-name { font-size: 1.25rem; }
+
+    /* Info */
+    .info-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .info-block { padding: 1.5rem; }
+    .info-block .value { font-size: 1.3rem; }
+
+    /* Notes */
+    .notes-list { grid-template-columns: 1fr; gap: 1rem; }
+    .note-item { font-size: 0.95rem; }
+
+    /* Awards */
+    .awards-inner { gap: 2rem; }
+    .prize-callout { padding: 1rem 1.2rem; }
+    .prize-callout .amount { font-size: 2rem; }
+
+    /* CTA section */
+    .cta-section { padding: 3rem 1.2rem; }
+    .cta-buttons { flex-direction: column; align-items: stretch; gap: 0.8rem; }
+    .btn-register, .btn-whatsapp { justify-content: center; padding: 1rem 1.5rem; font-size: 0.85rem; }
+
+    /* Sticky bar — smaller on mobile */
+    .sticky-cta { bottom: 1rem; gap: 0.5rem; width: calc(100% - 2rem); justify-content: center; }
+    .sticky-btn { padding: 0.7rem 1rem; font-size: 0.72rem; letter-spacing: 0.1em; flex: 1; justify-content: center; }
+
+    /* Footer */
+    footer { padding: 2rem 1.2rem; gap: 1rem; }
+    .footer-left { font-size: 1.2rem; }
+    .footer-middle { font-size: 0.85rem; }
+    .footer-right { font-size: 0.6rem; }
+
+    /* Section label line clamp */
+    .section-label::after { max-width: 80px; }
+  }
+
+  @media (max-width: 380px) {
+    .hero-exmun { font-size: 4rem; }
+    .sticky-btn { font-size: 0.65rem; padding: 0.65rem 0.7rem; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-top">
+    <div class="hero-hosted">Venue: KCG College of Technology<span>Karapakkam, Chennai</span></div>
+    <div class="hero-year">2026</div>
+  </div>
+  <div class="hero-center">
+    <div class="hero-eyebrow">Exodus Model United Nations</div>
+    <div class="hero-exmun">EXMUN</div>
+    <div class="hero-tagline">Fostering intimate, focused environments for the brightest minds to engage in high-level diplomatic discourse</div>
+    <div class="hero-date-pill">May 9th &amp; 10th, 2026</div>
+  </div>
+  <div class="hero-bottom">
+    <div class="hero-delegate-label">Delegate Invite</div>
+    <div class="hero-prepared">Prepared by<br>Exodus Model United Nations</div>
+  </div>
+</section>
+
+<section class="welcome">
+  <div>
+    <div class="section-label">Welcome</div>
+    <h2 class="welcome-title">A Gathering of Future Leaders &amp; Diplomats</h2>
+    <div class="welcome-body">
+      <p>Exodus Model United Nations is honoured to extend an invitation to your esteemed institution for this year's EXMUN conference. We pride ourselves on fostering an intimate, focused environment for the brightest minds to engage in high-level diplomatic discourse.</p>
+      <p>EXMUN is an excellent platform for students to undertake responsibility as organisers and delegates, honing diplomatic skills by sharing knowledge on an esteemed stage. The Executive Board — comprising seasoned MUN veterans and distinguished professionals — is thrilled to preside over this prestigious gathering.</p>
+      <p>The conference spans two full days, covering a wide range of agendas and providing a platform for rigorous discussion and innovative solutions to pressing global issues.</p>
+    </div>
+  </div>
+  <div class="welcome-right">
+    <div class="stat-block"><div class="num">7</div><div class="label">Committees &amp; Press Bodies</div></div>
+    <div class="stat-block"><div class="num">2</div><div class="label">Full Conference Days</div></div>
+    <div class="stat-block"><div class="num">₹50K+</div><div class="label">Total Cash Prize Pool</div></div>
+    <div class="stat-block"><div class="num">₹1100</div><div class="label">Registration Per Delegate (incl. food)</div></div>
+  </div>
+</section>
+
+<section class="committees">
+  <div class="section-label">Committees &amp; Agendas</div>
+  <div class="committees-grid">
+
+    <div class="committee-card" data-num="01">
+      <div class="committee-type flagship">★ Flagship Committee</div>
+      <div class="committee-name">Nuclear Emergency Session</div>
+      <div class="committee-abbr">NES</div>
+      <div class="committee-agenda"><strong>Agenda</strong>Down With The Evil Empire — Classified.</div>
+    </div>
+
+    <div class="committee-card" data-num="02">
+      <div class="committee-type">United Nations</div>
+      <div class="committee-name">UN Office on Drugs &amp; Crime</div>
+      <div class="committee-abbr">UNODC</div>
+      <div class="committee-agenda"><strong>Agenda</strong>Implementation of the Nelson Mandela Rules.</div>
+    </div>
+
+    <div class="committee-card" data-num="03">
+      <div class="committee-type">United Nations</div>
+      <div class="committee-name">General Assembly</div>
+      <div class="committee-abbr">UNGA</div>
+      <div class="committee-agenda"><strong>Agenda</strong>25th October, 1971.</div>
+    </div>
+
+    <div class="committee-card" data-num="04">
+      <div class="committee-type">Indian Affairs</div>
+      <div class="committee-name">All India Political Parties Meet</div>
+      <div class="committee-abbr">AIPPM</div>
+      <div class="committee-agenda"><strong>Agenda</strong>Examining the Essential Reforms in Disaster Management.</div>
+    </div>
+
+    <div class="committee-card" data-num="05">
+      <div class="committee-type">United Nations</div>
+      <div class="committee-name">Human Rights Council</div>
+      <div class="committee-abbr">UNHRC</div>
+      <div class="committee-agenda"><strong>Agenda</strong>Deliberating on the Humanitarian Implications arising from Security Challenges across the Sahel.<span class="freeze-badge">Freeze Date: Jan 1, 2012</span></div>
+    </div>
+
+    <div class="committee-card" data-num="06">
+      <div class="committee-type">Press Corps</div>
+      <div class="committee-name">International Photography Press</div>
+      <div class="committee-abbr">IPP</div>
+      <div class="committee-agenda"><strong>About</strong>Simulate the experience of professional photo-journalists through intense research and visual storytelling.</div>
+    </div>
+
+    <div class="committee-card" data-num="07">
+      <div class="committee-type">Press Corps</div>
+      <div class="committee-name">International Press Corps</div>
+      <div class="committee-abbr">IPC</div>
+      <div class="committee-agenda"><strong>About</strong>Experience professional journalism through submissions demanding a deep understanding of global politics.</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="info">
+  <div class="section-label">General Information</div>
+  <div class="info-grid">
+    <div class="info-block">
+      <span class="info-icon"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="#2563b0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><rect x="7" y="14" width="3" height="3" rx="0.5" fill="#2563b0" stroke="none"/></svg></span>
+      <h3>Dates</h3>
+      <div class="value">May 9 &amp; 10</div>
+      <div class="sub">2026 — Two full days</div>
+    </div>
+    <div class="info-block">
+      <span class="info-icon"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="#d63031" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5" fill="#d63031" stroke="none"/></svg></span>
+      <h3>Venue</h3>
+      <div class="value">KCG College of Technology</div>
+      <div class="sub">Karapakkam, Chennai &nbsp;·&nbsp; <em>Conference venue</em></div>
+    </div>
+    <div class="info-block">
+      <span class="info-icon"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="#2563b0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/><line x1="13" y1="15" x2="16" y2="15"/></svg></span>
+      <h3>Registration Fee</h3>
+      <div class="value">Rs 1100 /-</div>
+      <div class="sub">Per delegate, includes food</div>
+    </div>
+  </div>
+  <div class="notes-list">
+    <div class="note-item">Cash prize pool worth ₹50,000+ up for grabs across all committees.</div>
+    <div class="note-item">Refer to the Country Matrix before registering to ensure appropriate allocations.</div>
+    <div class="note-item">Only first-year college delegates may participate in a school delegation. Second year and above constitutes a college delegation.</div>
+    <div class="note-item">Register early for best country and portfolio allotments for your delegates.</div>
+  </div>
+</section>
+
+<section class="awards">
+  <div class="section-label">Awards &amp; Recognition</div>
+  <div class="awards-inner">
+    <div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;line-height:1.1;margin-bottom:1rem;">Best Delegation Trophy</h2>
+      <div class="awards-intro">If your school or college participates in this MUN, you will have a chance at winning the coveted Best Delegation Trophy — institution competing against institution. The trophy comes accompanied by a substantial cash prize.</div>
+      <div class="prize-callout">
+        <div class="amount">₹50,000+</div>
+        <div class="label">Total cash prize pool across all committees</div>
+      </div>
+    </div>
+    <div>
+      <div class="section-label" style="margin-bottom:1.5rem;">Point System</div>
+      <div class="points-table">
+        <div class="point-row"><div class="award-name">Best Delegate</div><div class="pts"><span class="n">10</span><span class="p">pts</span></div></div>
+        <div class="point-row"><div class="award-name">High Commendation</div><div class="pts"><span class="n">7</span><span class="p">pts</span></div></div>
+        <div class="point-row"><div class="award-name">Special Mention</div><div class="pts"><span class="n">5</span><span class="p">pts</span></div></div>
+        <div class="point-row"><div class="award-name">Honourable Mention</div><div class="pts"><span class="n">3</span><span class="p">pts</span></div></div>
+        <div class="point-row"><div class="award-name">Verbal Mention</div><div class="pts"><span class="n">1</span><span class="p">pt</span></div></div>
+      </div>
+      <p style="margin-top:1.5rem;font-size:0.9rem;color:rgba(245,240,232,0.4);font-style:italic;line-height:1.6;">Points are aggregated across all committees to determine the Best Delegation institution winner.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ COUNTRY MATRIX ══ -->
+<section class="matrix-section">
+  <div class="section-label">Country Matrix</div>
+  <div class="matrix-inner">
+    <div>
+      <h2 class="matrix-title">Portfolio Allocations</h2>
+      <p class="matrix-intro">Review country and portfolio availability across all committees before registering. Register early — allotments are first come, first served.</p>
+    </div>
+    <a href="https://docs.google.com/spreadsheets/d/1yYca7OWrv8u0wGDle7lcPTPZuy82kznS2ZvSTj4gwvM/edit?gid=1484628036" target="_blank" class="btn-matrix">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      View Full Country Matrix
+    </a>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-title">Ready to Represent?</div>
+  <div class="cta-sub">Secure your delegation's spot before allotments fill up.</div>
+  <div class="cta-buttons">
+    <a href="https://bio.site/exmun26" target="_blank" class="btn-register">
+      <span class="btn-icon"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span> Register Now
+    </a>
+    <a href="https://wa.me/919600696333" target="_blank" class="btn-whatsapp">
+      <span class="btn-icon"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span> DM for More Info
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-left">EXMUN '26</div>
+  <div class="footer-middle">Presented by Exodus Model United Nations<br>Venue: KCG College of Technology, Chennai</div>
+  <div class="footer-right">May 9 &amp; 10, 2026<br>Delegate Invite</div>
+</footer>
+<!-- Sticky floating CTA -->
+<div class="sticky-cta" id="stickyCta">
+  <a href="https://bio.site/exmun26" target="_blank" class="sticky-btn sticky-btn-register">
+    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg> Register Now
+  </a>
+  <a href="https://wa.me/919600696333" target="_blank" class="sticky-btn sticky-btn-dm">
+    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> DM for More Info
+  </a>
+</div>
+
+<script>
+  // Sticky bar
+  const bar = document.getElementById('stickyCta');
+  const showAfter = 120;
+  window.addEventListener('scroll', () => {
+    bar.classList.toggle('visible', window.scrollY > showAfter);
+  }, { passive: true });
+</script>
+
+</body>
+</html>
